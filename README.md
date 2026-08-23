@@ -1,3 +1,15 @@
+# NOTE
+This is an unofficial port of the mod Patchouli made by VazkiiMods ([link](https://github.com/VazkiiMods/Patchouli))
+
+This is one of the dependencies of my work to port Hex Casting to 1.21.4
+
+# IMPORTANT
+
+This port only has Fabric in it. Not Neoforge. I don't plan on doing that port myself as I don't have sufficient knowledge of Neoforge. I also don't plan on taking pull requests for Neoforge.
+
+Also I didn't touch the Jenkins file so it most likely doesn't work. I only ported the actual mod, nothing else.
+
+
 # Patchouli
 Accessible, Data-Driven, Dependency-Free Documentation for Minecraft Modders and Pack Makers
 
