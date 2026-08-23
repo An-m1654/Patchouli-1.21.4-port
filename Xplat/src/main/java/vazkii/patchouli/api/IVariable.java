@@ -7,10 +7,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonPrimitive;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 
+import net.minecraft.obfuscate.DontObfuscate;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Type;
@@ -22,6 +23,7 @@ import java.util.stream.StreamSupport;
 /**
  * A Patchouli derivation variable, represented internally as {@link JsonElement}.
  */
+@DontObfuscate
 public interface IVariable {
 
 	/**
@@ -91,7 +93,7 @@ public interface IVariable {
 	/**
 	 * Get this IVariable as a {@code Stream<IVariable>}, assuming it's backed by a JsonArray.
 	 */
-	default Stream<IVariable> asStream(HolderLookup.Provider registries) {
+	default Stream<IVariable> asStream(Provider registries) {
 		return StreamSupport.stream(unwrap().getAsJsonArray().spliterator(), false)
 				.map((json) -> IVariable.wrap(json, registries));
 	}
@@ -99,42 +101,42 @@ public interface IVariable {
 	/**
 	 * Get this IVariable as a {@code List<IVariable>}, returning as singleton if it's not a JsonArray.
 	 */
-	default Stream<IVariable> asStreamOrSingleton(HolderLookup.Provider registries) {
+	default Stream<IVariable> asStreamOrSingleton(Provider registries) {
 		return unwrap().isJsonArray() ? asStream(registries) : Stream.of(this);
 	}
 
 	/**
 	 * Get this IVariable as a {@code List<IVariable>}, assuming it's backed by a JsonArray.
 	 */
-	default List<IVariable> asList(HolderLookup.Provider registries) {
+	default List<IVariable> asList(Provider registries) {
 		return asStream(registries).collect(Collectors.toList());
 	}
 
 	/**
 	 * Get this IVariable as a {@code List<IVariable>}, returning as singleton if it's not a JsonArray.
 	 */
-	default List<IVariable> asListOrSingleton(HolderLookup.Provider registries) {
+	default List<IVariable> asListOrSingleton(Provider registries) {
 		return asStreamOrSingleton(registries).collect(Collectors.toList());
 	}
 
 	/**
 	 * Convenience method to create an IVariable from {@link VariableHelper#createFromObject}.
 	 */
-	static <T> IVariable from(@Nullable T object, HolderLookup.Provider registries) {
+	static <T> IVariable from(@Nullable T object, Provider registries) {
 		return object != null ? VariableHelper.instance().createFromObject(object, registries) : empty();
 	}
 
 	/**
 	 * Convenience method to create an IVariable from a JsonElement with {@link VariableHelper#createFromJson}.
 	 */
-	static IVariable wrap(@Nullable JsonElement elem, HolderLookup.Provider registries) {
+	static IVariable wrap(@Nullable JsonElement elem, Provider registries) {
 		return elem != null ? VariableHelper.instance().createFromJson(elem, registries) : empty();
 	}
 
 	/**
 	 * Convenience method to create an IVariable from a list of IVariables.
 	 */
-	static IVariable wrapList(Iterable<IVariable> elems, HolderLookup.Provider registries) {
+	static IVariable wrapList(Iterable<IVariable> elems, Provider registries) {
 		JsonArray arr = new JsonArray();
 		for (IVariable v : elems) {
 			arr.add(v.unwrap());
@@ -142,30 +144,30 @@ public interface IVariable {
 		return wrap(arr, registries);
 	}
 
-	@Deprecated // Use HolderLookup.Provider version
+	@Deprecated // Use Provider version
 	static IVariable wrap(@Nullable Number n) {
 		return wrap(n, RegistryAccess.EMPTY);
 	}
 
-	static IVariable wrap(@Nullable Number n, HolderLookup.Provider registries) {
+	static IVariable wrap(@Nullable Number n, Provider registries) {
 		return n != null ? wrap(new JsonPrimitive(n), registries) : empty();
 	}
 
-	@Deprecated // Use HolderLookup.Provider version
+	@Deprecated // Use Provider version
 	static IVariable wrap(@Nullable Boolean b) {
 		return wrap(b, RegistryAccess.EMPTY);
 	}
 
-	static IVariable wrap(@Nullable Boolean b, HolderLookup.Provider registries) {
+	static IVariable wrap(@Nullable Boolean b, Provider registries) {
 		return b != null ? wrap(new JsonPrimitive(b), registries) : empty();
 	}
 
-	@Deprecated // Use HolderLookup.Provider version
+	@Deprecated // Use Provider version
 	static IVariable wrap(@Nullable String s) {
 		return wrap(s, RegistryAccess.EMPTY);
 	}
 
-	static IVariable wrap(@Nullable String s, HolderLookup.Provider registries) {
+	static IVariable wrap(@Nullable String s, Provider registries) {
 		return s != null ? wrap(new JsonPrimitive(s), registries) : empty();
 	}
 
@@ -175,7 +177,7 @@ public interface IVariable {
 
 	class Serializer implements JsonDeserializer<IVariable> {
 
-		private HolderLookup.Provider registryCache;
+		private Provider registryCache;
 
 		@Override
 		public IVariable deserialize(JsonElement elem, Type t, JsonDeserializationContext c) {
@@ -185,7 +187,7 @@ public interface IVariable {
 			return IVariable.wrap(elem, registryCache);
 		}
 
-		public void setRegistries(HolderLookup.Provider registries) {
+		public void setRegistries(Provider registries) {
 			this.registryCache = registries;
 		}
 	}

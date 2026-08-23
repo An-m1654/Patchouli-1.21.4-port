@@ -4,14 +4,23 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.patchouli.api.BookContentsReloadCallback;
 import vazkii.patchouli.api.BookDrawScreenCallback;
+import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.patchouli.client.base.ClientRecipes;
 import vazkii.patchouli.fabric.client.rei.ReiCompat;
+import vazkii.patchouli.fabric.network.FabricAskForRecipes;
 import vazkii.patchouli.fabric.network.FabricMessageOpenBookGui;
 import vazkii.patchouli.fabric.network.FabricMessageReloadBookContents;
 import vazkii.patchouli.xplat.IXplatAbstractions;
@@ -22,6 +31,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 public class FabricXplatImpl implements IXplatAbstractions {
 	@Override
@@ -83,4 +94,21 @@ public class FabricXplatImpl implements IXplatAbstractions {
 		}
 		return false;
 	}
+
+    @Override
+    public <T extends Item> Holder<Item> registerItem(String name, Function<Item.Properties, T> factory, UnaryOperator<Item.Properties> operator) {
+        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(PatchouliAPI.MOD_ID, name);
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, resourceLocation);
+        return Registry.registerForHolder(BuiltInRegistries.ITEM, key, factory.apply(operator.apply(new Item.Properties()).setId(key)));
+    }
+
+    @Override
+    public void askForRecipes() {
+        FabricAskForRecipes.ask();
+    }
+
+    @Override
+    public String getRecipes() {
+        return ClientRecipes.recipesById.toString();
+    }
 }

@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -22,15 +23,18 @@ import vazkii.patchouli.common.handler.ReloadContentsHandler;
 import vazkii.patchouli.common.item.ItemModBook;
 import vazkii.patchouli.common.item.PatchouliDataComponents;
 import vazkii.patchouli.common.item.PatchouliItems;
+import vazkii.patchouli.fabric.network.FabricAskForRecipes;
+import vazkii.patchouli.network.AskForRecipes;
 import vazkii.patchouli.network.MessageOpenBookGui;
 import vazkii.patchouli.network.MessageReloadBookContents;
+import vazkii.patchouli.network.SendRecipes;
 
 public class FabricModInitializer implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		PatchouliSounds.submitRegistrations((id, e) -> Registry.register(BuiltInRegistries.SOUND_EVENT, id, e));
 		PatchouliDataComponents.submitDataComponentRegistrations((id, e) -> Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id, e));
-		PatchouliItems.submitItemRegistrations((id, e) -> Registry.register(BuiltInRegistries.ITEM, id, e));
+		PatchouliItems.init();
 		PatchouliCriteriaTriggers.submitTriggerRegistrations((id, e) -> Registry.register(BuiltInRegistries.TRIGGER_TYPES, id, e));
 		FiberPatchouliConfig.setup();
 		CommandRegistrationCallback.EVENT.register((disp, buildCtx, selection) -> OpenBookCommand.register(disp));
@@ -38,6 +42,11 @@ public class FabricModInitializer implements ModInitializer {
 
 		PayloadTypeRegistry.playS2C().register(MessageOpenBookGui.TYPE, MessageOpenBookGui.CODEC);
 		PayloadTypeRegistry.playS2C().register(MessageReloadBookContents.TYPE, MessageReloadBookContents.CODEC);
+
+        PayloadTypeRegistry.playC2S().register(AskForRecipes.TYPE, AskForRecipes.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(SendRecipes.TYPE, SendRecipes.STREAM_CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(AskForRecipes.TYPE, FabricAskForRecipes::handle);
 
 		BookRegistry.INSTANCE.init();
 

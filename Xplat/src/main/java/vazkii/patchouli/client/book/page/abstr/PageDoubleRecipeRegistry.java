@@ -2,51 +2,74 @@ package vazkii.patchouli.client.book.page.abstr;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import net.minecraft.world.level.Level;
 
 import vazkii.patchouli.api.PatchouliAPI;
+import vazkii.patchouli.client.base.ClientRecipes;
 import vazkii.patchouli.client.book.BookContentsBuilder;
 import vazkii.patchouli.client.book.BookEntry;
 
 import org.jetbrains.annotations.Nullable;
 
-public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>> extends PageDoubleRecipe<T> {
-	private final RecipeType<? extends T> recipeType;
+import java.util.List;
 
-	public PageDoubleRecipeRegistry(RecipeType<? extends T> recipeType) {
+public abstract class PageDoubleRecipeRegistry<T extends Recipe<?>, D extends RecipeDisplay> extends PageDoubleRecipe<D> {
+	private final RecipeType<? extends T> recipeType;
+    private final Class<D> displayClass;
+
+	public PageDoubleRecipeRegistry(RecipeType<? extends T> recipeType, Class<D> displayClass) {
 		this.recipeType = recipeType;
+        this.displayClass = displayClass;
 	}
 
 	@Nullable
-	private T getRecipe(Level level, ResourceLocation id) {
-		RecipeManager manager = level.getRecipeManager();
-		var recipeHolder = manager.byKey(id).filter(recipe -> recipe.value().getType() == recipeType).orElse(null);
-		return recipeHolder != null ? (T) recipeHolder.value() : null;
+	private T getRecipe(ResourceLocation id) {
+//		RecipeManager manager = level.getRecipeManager();
+        RecipeHolder<T> recipeHolder = ClientRecipes.getRecipeById(id);
+//		var recipeHolder = manager.byKey(id).filter(recipe -> recipe.value().getType() == recipeType).orElse(null);
+        return recipeHolder != null && recipeHolder.value().getType() == recipeType ? recipeHolder.value() : null;
 	}
 
 	@Override
-	protected T loadRecipe(Level level, BookContentsBuilder builder, BookEntry entry, ResourceLocation res, boolean linkRecipe) {
+	protected D loadRecipe(Level level, BookContentsBuilder builder, BookEntry entry, ResourceLocation res, boolean linkRecipe) {
 		if (res == null || level == null) {
 			return null;
 		}
 
-		T tempRecipe = getRecipe(level, res);
+		T tempRecipe = getRecipe(res);
 		if (tempRecipe == null) { // this is hacky but it works around Forge requiring custom recipes to have the prefix of the adding mod
-			tempRecipe = getRecipe(level, ResourceLocation.fromNamespaceAndPath("crafttweaker", res.getPath()));
+			tempRecipe = getRecipe(ResourceLocation.fromNamespaceAndPath("crafttweaker", res.getPath()));
 		}
 
-		if (tempRecipe != null) {
-			if (linkRecipe) {
-				entry.addRelevantStack(builder, tempRecipe.getResultItem(level.registryAccess()), pageNum);
-			}
-			return tempRecipe;
-		}
+        if (tempRecipe == null) {
+            PatchouliAPI.LOGGER.warn("Recipe {} (of type {}) not found", res, BuiltInRegistries.RECIPE_TYPE.getKey(recipeType));
+            return null;
+        }
 
-		PatchouliAPI.LOGGER.warn("Recipe {} (of type {}) not found", res, BuiltInRegistries.RECIPE_TYPE.getKey(recipeType));
-		return null;
+        if (linkRecipe) {
+            List<RecipeDisplay> display = tempRecipe.display();
+            if (!display.isEmpty()) {
+                entry.addRelevantStack(builder, display.getFirst().result().resolveForFirstStack(SlotDisplayContext.fromLevel(level)), pageNum);
+            }
+        }
+
+        for (RecipeDisplay recipeDisplay : tempRecipe.display()) {
+            if (displayClass.isInstance(recipeDisplay)) {
+                return displayClass.cast(recipeDisplay);
+            }
+        }
+        return null;
+
+//        if (linkRecipe) {
+//            entry.addRelevantStack(builder, tempRecipe.getResultItem(level.registryAccess()), pageNum);
+//        }
+//        return tempRecipe;
+//
+//		PatchouliAPI.LOGGER.warn("Recipe {} (of type {}) not found", res, BuiltInRegistries.RECIPE_TYPE.getKey(recipeType));
+//		return null;
 	}
 
 }

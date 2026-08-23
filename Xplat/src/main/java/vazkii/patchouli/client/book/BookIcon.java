@@ -2,8 +2,10 @@ package vazkii.patchouli.client.book;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.patchouli.api.PatchouliAPI;
@@ -23,8 +25,14 @@ public sealed interface BookIcon permits BookIcon.StackIcon, BookIcon.TextureIco
 	record TextureIcon(ResourceLocation texture) implements BookIcon {
 		@Override
 		public void render(GuiGraphics graphics, int x, int y) {
-			graphics.setColor(1F, 1F, 1F, 1F);
-			graphics.blit(texture(), x, y, 0, 0, 16, 16, 16, 16);
+			graphics.blit(
+                RenderType::guiTextured,
+                texture(),
+                x, y,
+                0, 0,
+                16, 16,
+                16, 16,
+                ARGB.colorFromFloat(1F, 1F, 1F, 1F));
 		}
 	}
 

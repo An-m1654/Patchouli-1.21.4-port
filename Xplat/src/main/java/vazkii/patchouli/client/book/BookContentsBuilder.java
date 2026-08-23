@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
+import vazkii.patchouli.api.PatchouliAPI;
 import vazkii.patchouli.client.book.template.BookTemplate;
 import vazkii.patchouli.common.book.Book;
 import vazkii.patchouli.common.book.BookRegistry;
@@ -127,7 +128,7 @@ public class BookContentsBuilder {
 
 		for (ResourceLocation id : foundIds) {
 			String filePath = String.format("%s/%s/%s/%s/%s.json",
-					BookRegistry.BOOKS_LOCATION, book.id.getPath(), DEFAULT_LANG, thing, id.getPath());
+					BookRegistry.BOOKS_LOCATION, book.id.getPath(), DEFAULT_LANG, thing, id.getPath().replaceAll("\\.json$", ""));
 			T value = loader.load(book, contentLoader, id, ResourceLocation.fromNamespaceAndPath(id.getNamespace(), filePath), registries);
 			if (value != null) {
 				builder.put(id, value);

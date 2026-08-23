@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.gui.GuiGraphics;
 
+import net.minecraft.util.ARGB;
 import vazkii.patchouli.client.book.BookContentsBuilder;
 import vazkii.patchouli.client.book.BookEntry;
 import vazkii.patchouli.client.book.BookPage;
@@ -26,7 +27,7 @@ public class ComponentFrame extends TemplateComponent {
 	public void render(GuiGraphics graphics, BookPage page, int mouseX, int mouseY, float pticks) {
 		RenderSystem.enableBlend();
 		RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-		GuiBook.drawFromTexture(graphics, page.book, x, y, 405, 149, 106, 106);
+		GuiBook.drawFromTexture(graphics, page.book, x, y, 405, 149, 106, 106, ARGB.colorFromFloat(1F, 1F, 1F, 1F));
 	}
 
 }

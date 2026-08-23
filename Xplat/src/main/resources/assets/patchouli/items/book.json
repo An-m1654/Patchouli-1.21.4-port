@@ -1,0 +1,60 @@
+{
+    "model": {
+        "type": "minecraft:composite",
+        "models": [
+            {
+                "type": "minecraft:model",
+                "model": "patchouli:item/book_gray"
+            },
+            {
+                "type": "minecraft:range_dispatch",
+                "property": "patchouli:completion",
+                "scale": 1,
+                "entries": [
+                    {
+                        "threshold": 0,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "patchouli:item/book_brown"
+                        }
+                    },
+                    {
+                        "threshold": 0.2,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "patchouli:item/book_red"
+                        }
+                    },
+                    {
+                        "threshold": 0.4,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "patchouli:item/book_green"
+                        }
+                    },
+                    {
+                        "threshold": 0.6,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "patchouli:item/book_cyan"
+                        }
+                    },
+                    {
+                        "threshold": 0.8,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "patchouli:item/book_blue"
+                        }
+                    },
+                    {
+                        "threshold": 1,
+                        "model": {
+                            "type": "minecraft:model",
+                            "model": "patchouli:item/book_purple"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

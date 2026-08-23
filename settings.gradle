@@ -1,8 +1,4 @@
 pluginManagement {
-    plugins {
-        id 'net.neoforged.moddev' version '2.0.105' apply false
-        id 'fabric-loom' version '1.11-SNAPSHOT' apply false
-    }
     repositories {
         maven {
             name = 'Fabric'
@@ -13,6 +9,7 @@ pluginManagement {
             url = 'https://maven.neoforged.net/releases'
         }
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 
@@ -22,4 +19,4 @@ plugins {
 }
 
 rootProject.name = 'Patchouli'
-include("Xplat", "Fabric", "NeoForge")
+include("Xplat", "Fabric"/*, "NeoForge"*/)

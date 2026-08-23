@@ -10,6 +10,7 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import net.minecraft.util.ARGB;
 import vazkii.patchouli.client.base.ClientTicker;
 import vazkii.patchouli.client.book.BookEntry;
 import vazkii.patchouli.client.book.gui.GuiBook;
@@ -48,8 +49,7 @@ public class GuiButtonEntry extends Button {
 		RenderSystem.enableBlend();
 
 		if (locked) {
-			graphics.setColor(1F, 1F, 1F, 0.7F);
-			GuiBook.drawLock(graphics, parent.book, getX() * 2 + 2, getY() * 2 + 2);
+			GuiBook.drawLock(graphics, parent.book, getX() * 2 + 2, getY() * 2 + 2, ARGB.colorFromFloat(0.7F, 1F, 1F, 1F));
 		} else {
 			entry.getIcon().render(graphics, getX() * 2 + 2, getY() * 2 + 2);
 		}

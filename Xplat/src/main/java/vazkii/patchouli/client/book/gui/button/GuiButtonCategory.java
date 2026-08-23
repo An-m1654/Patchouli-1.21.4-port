@@ -8,6 +8,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import vazkii.patchouli.client.base.ClientTicker;
 import vazkii.patchouli.client.book.BookCategory;
 import vazkii.patchouli.client.book.BookIcon;
@@ -55,7 +57,7 @@ public class GuiButtonCategory extends Button {
 
 			if (locked) {
 				RenderSystem.setShaderColor(1F, 1F, 1F, 0.7F);
-				GuiBook.drawLock(graphics, parent.book, getX() + 2, getY() + 2);
+				GuiBook.drawLock(graphics, parent.book, getX() + 2, getY() + 2, null);
 			} else {
 				icon.render(graphics, getX() + 2, getY() + 2);
 			}
@@ -64,7 +66,7 @@ public class GuiButtonCategory extends Button {
 			RenderSystem.enableBlend();
 			RenderSystem.setShaderColor(1F, 1F, 1F, transparency);
 			graphics.pose().translate(0, 0, 200);
-			GuiBook.drawFromTexture(graphics, parent.book, getX(), getY(), u, v, width, height);
+			GuiBook.drawFromTexture(graphics, parent.book, getX(), getY(), u, v, width, height, ARGB.colorFromFloat(transparency, 1F, 1F, 1F));
 			RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
 
 			if (category != null && !category.isLocked()) {

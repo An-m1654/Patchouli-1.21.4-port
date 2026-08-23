@@ -102,7 +102,7 @@ public abstract class GuiBookEntryList extends GuiBook {
 
 		if (!searchField.getValue().isEmpty()) {
 			RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-			drawFromTexture(graphics, book, searchField.getX() - 8, searchField.getY(), 140, 183, 99, 14);
+			drawFromTexture(graphics, book, searchField.getX() - 8, searchField.getY(), 140, 183, 99, 14, null);
 			Component toDraw = Component.literal(searchField.getValue()).setStyle(book.getFontStyle());
 			graphics.drawString(font, toDraw, searchField.getX() + 7, searchField.getY() + 1, book.textColor, false);
 		}

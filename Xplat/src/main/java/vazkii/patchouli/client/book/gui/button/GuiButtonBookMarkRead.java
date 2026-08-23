@@ -24,10 +24,10 @@ public class GuiButtonBookMarkRead extends GuiButtonBook {
 	public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
 		int px = getX() + 1;
 		int py = (int) (getY() + 0.5);
-		GuiBook.drawFromTexture(graphics, book, getX(), getY(), 285, 160, 13, 10);
-		GuiBook.drawFromTexture(graphics, book, px, py, u, v, width, height);
+		GuiBook.drawFromTexture(graphics, book, getX(), getY(), 285, 160, 13, 10, null);
+		GuiBook.drawFromTexture(graphics, book, px, py, u, v, width, height, null);
 		if (isHoveredOrFocused()) {
-			GuiBook.drawFromTexture(graphics, book, px, py, u + 11, v, width, height);
+			GuiBook.drawFromTexture(graphics, book, px, py, u + 11, v, width, height, null);
 			parent.setTooltip(getTooltipLines());
 		}
 		graphics.drawString(parent.getMinecraft().font, "+", px, py, 0x00FF01, true);

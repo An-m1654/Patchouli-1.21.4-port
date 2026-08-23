@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 
 import vazkii.patchouli.api.IComponentRenderContext;
 import vazkii.patchouli.api.ICustomComponent;
@@ -25,7 +26,7 @@ public class ComponentCustomTest implements ICustomComponent {
 
 	@Override
 	public void render(GuiGraphics graphics, IComponentRenderContext context, float pticks, int mouseX, int mouseY) {
-		Component toRender = Component.literal(text).setStyle(context.getFont());
+		Component toRender = Component.literal(text).setStyle(context.getStyle());
 		graphics.drawString(Minecraft.getInstance().font, toRender, x, y, -1, true);
 	}
 

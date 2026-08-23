@@ -135,7 +135,7 @@ public class MultiblockVisualizationHandler {
 					// which isn't really expected behavior for getPickBlock
 					try {
 						Block block = lookingState.getBlock();
-						ItemStack stack = block.getCloneItemStack(mc.level, lookingPos, lookingState);
+						ItemStack stack = lookingState.getCloneItemStack(mc.level, lookingPos, true);
 
 						if (!stack.isEmpty()) {
 							graphics.drawString(mc.font, stack.getHoverName(), left + 20, top + height + 8, 0xFFFFFF, true);

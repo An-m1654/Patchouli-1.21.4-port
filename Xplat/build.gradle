@@ -1,6 +1,6 @@
 plugins {
-    id 'java'
-    id 'net.neoforged.moddev'
+//    id 'java'
+//    id 'net.neoforged.moddev'
 }
 
 base {
@@ -11,11 +11,11 @@ if (System.getenv().RELEASE_MODE == null) {
     version += '-SNAPSHOT'
 }
 
-neoForge {
-    // To find the timestamp, see https://projects.neoforged.net/neoforged/neoform
-    neoFormVersion = "1.21.1-20240808.144430"
-    addModdingDependenciesTo sourceSets.test
-}
+//neoForge {
+//    // To find the timestamp, see https://projects.neoforged.net/neoforged/neoform
+//    neoFormVersion = "1.21.1-20240808.144430"
+//    addModdingDependenciesTo sourceSets.test
+//}
 
 repositories {
     maven {
@@ -25,13 +25,20 @@ repositories {
             includeGroup "mezz.jei"
         }
     }
+    maven {
+        url = "https://repo.spongepowered.org/maven/"
+    }
+    repositories {
+        maven { url "https://maven.shedaniel.me" }
+    }
 }
 
 dependencies {
-    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+    compileOnly "org.spongepowered:mixin:0.8.7"
     compileOnly "mezz.jei:jei-1.21-common-api:19.1.1.19"
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.1'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.6.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.1'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.1'
+    testImplementation 'org.junit.platform:junit-platform-launcher:6.1.1'
 }
 
 test {
@@ -41,18 +48,18 @@ test {
 processResources {
 }
 
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            groupId project.group
-            artifactId project.archivesBaseName
-            version project.version
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url "file://" + System.getenv("local_maven")
-        }
-    }
-}
+//publishing {
+//    publications {
+//        mavenJava(MavenPublication) {
+//            groupId project.group
+//            artifactId project.archivesBaseName
+//            version project.version
+//            from components.java
+//        }
+//    }
+//    repositories {
+//        maven {
+//            url "file://" + System.getenv("local_maven")
+//        }
+//    }
+//}

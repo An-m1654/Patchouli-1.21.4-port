@@ -3,10 +3,13 @@ package vazkii.patchouli.common.util;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
@@ -23,7 +26,7 @@ public final class EntityUtil {
 
 	public static String getEntityName(String entityId) {
 		Pair<String, String> nameAndNbt = splitNameAndNBT(entityId);
-		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.tryParse(nameAndNbt.getLeft()));
+		EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValueOrThrow(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.tryParse(nameAndNbt.getLeft())));
 
 		return type.getDescriptionId();
 	}
@@ -53,7 +56,7 @@ public final class EntityUtil {
 		return (world) -> {
 			Entity entity;
 			try {
-				entity = type.create(world);
+				entity = type.create(world, EntitySpawnReason.NATURAL);
 				if (useNbt != null) {
 					entity.load(useNbt);
 				}

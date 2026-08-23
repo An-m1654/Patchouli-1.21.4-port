@@ -4,8 +4,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
+import net.minecraft.util.ARGB;
 import vazkii.patchouli.client.book.gui.GuiBook;
 import vazkii.patchouli.client.book.gui.GuiBookEntry;
 import vazkii.patchouli.client.book.gui.button.GuiButtonBookArrowSmall;
@@ -34,14 +36,21 @@ public class PageImage extends PageWithText {
 
 		int x = GuiBook.PAGE_WIDTH / 2 - 53;
 		int y = 7;
-		graphics.setColor(1F, 1F, 1F, 1F);
 		RenderSystem.enableBlend();
 		graphics.pose().scale(0.5F, 0.5F, 0.5F);
-		graphics.blit(images[index], x * 2 + 6, y * 2 + 6, 0, 0, 200, 200);
+        graphics.blit(
+            RenderType::guiTextured,
+            images[index],
+            x * 2 + 6, y * 2 + 6,
+            0f, 0f,
+            200, 200,
+            256, 256,
+            ARGB.colorFromFloat(1F, 1F, 1F, 1F)
+        );
 		graphics.pose().scale(2F, 2F, 2F);
 
 		if (border) {
-			GuiBook.drawFromTexture(graphics, book, x, y, 405, 149, 106, 106);
+			GuiBook.drawFromTexture(graphics, book, x, y, 405, 149, 106, 106, ARGB.colorFromFloat(1F, 1F, 1F, 1F));
 		}
 
 		if (title != null && !title.isEmpty()) {

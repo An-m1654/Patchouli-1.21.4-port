@@ -178,7 +178,7 @@ public class GuiBookLanding extends GuiBook {
 
 	private void drawHeader(GuiGraphics graphics) {
 		RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-		drawFromTexture(graphics, book, -8, 12, 0, 180, 140, 31);
+		drawFromTexture(graphics, book, -8, 12, 0, 180, 140, 31, null);
 
 		int color = book.nameplateColor;
 		graphics.drawString(font, book.getBookItem().getHoverName(), 13, 16, color, false);

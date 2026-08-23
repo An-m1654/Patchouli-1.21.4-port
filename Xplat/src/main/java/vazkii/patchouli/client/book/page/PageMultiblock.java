@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -103,8 +104,8 @@ public class PageMultiblock extends PageWithText {
 		int x = GuiBook.PAGE_WIDTH / 2 - 53;
 		int y = 7;
 		RenderSystem.enableBlend();
-		graphics.setColor(1F, 1F, 1F, 1F);
-		GuiBook.drawFromTexture(graphics, book, x, y, 405, 149, 106, 106);
+		GuiBook.drawFromTexture(
+            graphics, book, x, y, 405, 149, 106, 106, ARGB.colorFromFloat(1F, 1F, 1F, 1F));
 
 		parent.drawCenteredStringNoShadow(graphics, i18n(name), GuiBook.PAGE_WIDTH / 2, 0, book.headerColor);
 
@@ -184,7 +185,7 @@ public class PageMultiblock extends PageWithText {
 
 	private void renderElements(GuiGraphics graphics, AbstractMultiblock mb, Iterable<? extends BlockPos> blocks, Vector4f eye) {
 		graphics.pose().pushPose();
-		graphics.setColor(1F, 1F, 1F, 1F);
+//		graphics.setColor(1F, 1F, 1F, 1F);
 		graphics.pose().translate(0, 0, -1);
 
 		MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();

@@ -3,9 +3,15 @@ package vazkii.patchouli.client.book;
 import com.google.common.base.Stopwatch;
 import com.google.gson.JsonElement;
 
+import com.mojang.logging.LogUtils;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.FileToIdConverter;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.profiling.ProfilerFiller;
 
 import vazkii.patchouli.api.PatchouliAPI;
@@ -23,7 +29,7 @@ import java.util.regex.Pattern;
  * BookContentLoader similar to {@link BookContentResourceDirectLoader}, but it
  * pre-caches the JSONs at during resource load to avoid I/O during book reloads.
  */
-public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadListener
+public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadListener<JsonElement>
 		implements BookContentLoader {
 	public static final BookContentResourceListenerLoader INSTANCE = new BookContentResourceListenerLoader();
 	private static final Pattern ID_READER = Pattern.compile(
@@ -36,7 +42,8 @@ public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadL
 	private Map<ResourceLocation, Map<ResourceLocation, JsonElement>> data;
 
 	private BookContentResourceListenerLoader() {
-		super(BookRegistry.GSON, "patchouli_books");
+		super(ExtraCodecs.JSON, new FileToIdConverter("patchouli_books", ""));
+        PatchouliAPI.LOGGER.warn("This part may also cause issues: Xplat/src/main/java/vazkii/patchouli/client/book/BookContentResourceListenerLoader.java:44");
 	}
 
 	@Override
@@ -75,7 +82,7 @@ public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadL
 			}
 			if (dir.equals(matcher.group("folder"))
 					&& BookContentsBuilder.DEFAULT_LANG.equals(matcher.group("lang"))) {
-				list.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), matcher.group("entryId")));
+               list.add(ResourceLocation.fromNamespaceAndPath(id.getNamespace(), matcher.group("entryId").replaceAll("\\.json$", "")));
 			}
 		}
 
@@ -91,8 +98,8 @@ public class BookContentResourceListenerLoader extends SimpleJsonResourceReloadL
 			return null;
 		}
 		String path = file.getPath();
-		// Drop patchouli_books/ and json suffix
-		String relativizedPath = path.substring(0, path.length() - 5).split("/", 2)[1];
+		// Drop patchouli_books/ and json suffix (WHAT? original developer, u drunk or smth? /j You're not supposed to drop the json suffix)
+		String relativizedPath = path.split("/", 2)[1];
 
 		JsonElement json = map.get(ResourceLocation.fromNamespaceAndPath(file.getNamespace(), relativizedPath));
 		if (json != null) {

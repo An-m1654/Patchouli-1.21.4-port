@@ -31,7 +31,6 @@ public class Variable implements IVariable {
 		if (serializer == null) {
 			throw new IllegalArgumentException(String.format("Can't deserialize object of class %s from IVariable", clazz));
 		}
-
 		return serializer.fromJson(value, registries);
 	}
 

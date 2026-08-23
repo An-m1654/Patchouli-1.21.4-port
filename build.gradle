@@ -12,6 +12,7 @@ buildscript {
 plugins {
     // Required for NeoGradle
     id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.7"
+    id 'net.fabricmc.fabric-loom-remap' version "1.17-SNAPSHOT" apply false
 }
 
 subprojects {
@@ -19,9 +20,10 @@ subprojects {
     apply plugin: 'pmd'
     apply plugin: "com.diffplug.spotless"
     apply plugin: 'maven-publish'
+    apply plugin: "net.fabricmc.fabric-loom-remap"
     java.toolchain.languageVersion = JavaLanguageVersion.of(21)
     java.withSourcesJar()
-    archivesBaseName = "${mod_name}"
+    base.archivesName = "${mod_name}"
 
     repositories {
         mavenCentral()
@@ -42,6 +44,11 @@ subprojects {
         ruleSetFiles = rootProject.files("spotless/pmd-ruleset.xml")
     }
 
+    dependencies {
+        minecraft "com.mojang:minecraft:${mc_version}"
+        mappings loom.officialMojangMappings()
+    }
+
     jar {
         from "LICENSE"
 
@@ -59,7 +66,7 @@ subprojects {
 
     spotless {
         enforceCheck = false // workaround around jenkins having wrong line endings in some files
-        // we explicitly check in github actions builds
+        // we explicitly check in github actions  s
         java {
             indentWithTabs()
             eclipse().configFile rootProject.file('spotless/eclipseformat.xml')

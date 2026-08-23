@@ -40,7 +40,7 @@ public class GuiButtonBook extends Button {
 			return;
 		}
 		RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-		GuiBook.drawFromTexture(graphics, parent.book, getX(), getY(), u + (isHoveredOrFocused() ? width : 0), v, width, height);
+		GuiBook.drawFromTexture(graphics, parent.book, getX(), getY(), u + (isHoveredOrFocused() ? width : 0), v, width, height, null);
 		if (isHoveredOrFocused()) {
 			parent.setTooltip(getTooltipLines());
 		}

@@ -8,12 +8,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import vazkii.patchouli.client.base.ClientAdvancements;
+import vazkii.patchouli.xplat.IXplatAbstractions;
 
 @Mixin(net.minecraft.client.multiplayer.ClientAdvancements.class)
 public abstract class MixinClientAdvancements {
 
 	@Inject(at = @At("RETURN"), method = "update")
 	public void patchouli_onSync(ClientboundUpdateAdvancementsPacket packet, CallbackInfo info) {
-		ClientAdvancements.onClientPacket();
+        IXplatAbstractions.INSTANCE.askForRecipes();
 	}
 }

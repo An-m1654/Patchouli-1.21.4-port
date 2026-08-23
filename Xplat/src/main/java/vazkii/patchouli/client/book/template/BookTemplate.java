@@ -58,6 +58,7 @@ public class BookTemplate {
 	transient boolean attemptedCreatingProcessor = false;
 
 	public static BookTemplate createTemplate(Book book, BookContentsBuilder builder, String type, @Nullable TemplateInclusion inclusion) {
+        //TODO: find where is this ran and fix the extra .json in the type variable
 		ResourceLocation key;
 		if (type.contains(":")) {
 			key = ResourceLocation.tryParse(type);

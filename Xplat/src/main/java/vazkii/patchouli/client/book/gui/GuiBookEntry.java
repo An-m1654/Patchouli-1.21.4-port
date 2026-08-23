@@ -1,13 +1,16 @@
 package vazkii.patchouli.client.book.gui;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -227,12 +230,12 @@ public class GuiBookEntry extends GuiBook implements IComponentRenderContext {
 		return this;
 	}
 
-	@Override
-	public Style getFont() {
-		return book.getFontStyle();
-	}
+    @Override
+    public Style getStyle() {
+        return book.getFontStyle();
+    }
 
-	@Override
+    @Override
 	public void renderItemStack(GuiGraphics graphics, int x, int y, int mouseX, int mouseY, ItemStack stack) {
 		if (stack.isEmpty()) {
 			return;
@@ -248,7 +251,7 @@ public class GuiBookEntry extends GuiBook implements IComponentRenderContext {
 
 	@Override
 	public void renderIngredient(GuiGraphics graphics, int x, int y, int mouseX, int mouseY, Ingredient ingr) {
-		ItemStack[] stacks = ingr.getItems();
+		ItemStack[] stacks = ingr.items().map(itemHolder -> new ItemStack(itemHolder.value())).toArray(ItemStack[]::new);
 		if (stacks.length > 0) {
 			renderItemStack(graphics, x, y, mouseX, mouseY, stacks[(ticksInBook / 20) % stacks.length]);
 		}

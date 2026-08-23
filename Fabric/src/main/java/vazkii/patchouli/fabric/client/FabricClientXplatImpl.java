@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,4 +27,9 @@ public class FabricClientXplatImpl implements IClientXplatAbstractions {
 			blockRenderer.renderBatched(state, pos, multiblock, ps, buffer, false, rand);
 		}
 	}
+
+    @Override
+    public RecipeHolder<?> getRecipes() {
+        return null;
+    }
 }

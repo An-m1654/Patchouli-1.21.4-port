@@ -161,8 +161,8 @@ public abstract class AbstractMultiblock implements IMultiblock, BlockAndTintGet
 
 	@Override
 	public int getBlockTint(BlockPos pos, ColorResolver color) {
-		var plains = world.registryAccess().registryOrThrow(Registries.BIOME)
-				.getOrThrow(Biomes.PLAINS);
+		var plains = world.registryAccess().lookupOrThrow(Registries.BIOME)
+				.getValueOrThrow(Biomes.PLAINS);
 		return color.getColor(plains, pos.getX(), pos.getZ());
 	}
 
@@ -182,8 +182,8 @@ public abstract class AbstractMultiblock implements IMultiblock, BlockAndTintGet
 		return 255;
 	}
 
-	@Override
-	public int getMinBuildHeight() {
-		return 0;
-	}
+    @Override
+    public int getMinY() {
+        return 0;
+    }
 }
