@@ -103,13 +103,10 @@ publishing {
 			artifactId project.base.archivesName.get()
             version project.version
 			from components.java
+            artifact(jar) {
+                builtBy jar
+            }
 		}
-        mavenJavaDev(MavenPublication) {
-            groupId project.group
-            artifactId project.base.archivesName.get()
-            version project.version + "-dev"
-            artifact remapJar
-        }
 	}
 	repositories {
 		maven {

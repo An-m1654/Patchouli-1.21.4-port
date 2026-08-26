@@ -55,12 +55,9 @@ publishing {
             artifactId project.base.archivesName.get()
             version project.version
             from components.java
-        }
-        mavenJavaDev(MavenPublication) {
-            groupId project.group
-            artifactId project.base.archivesName.get()
-            version project.version + "-dev"
-            artifact remapJar
+            artifact(jar) {
+                builtBy jar
+            }
         }
     }
     repositories {
