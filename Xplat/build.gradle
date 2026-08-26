@@ -52,14 +52,20 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             groupId project.group
-            artifactId base.archivesName.get()
+            artifactId project.base.archivesName.get()
             version project.version
             from components.java
+        }
+        mavenJavaDev(MavenPublication) {
+            groupId project.group
+            artifactId project.base.archivesName.get() + "-dev"
+            version project.version
+            artifact remapJar
         }
     }
     repositories {
         maven {
-            url "file://" + System.getenv("local_maven")
+            url System.getenv("local_maven")
         }
     }
 }
