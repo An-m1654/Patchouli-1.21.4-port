@@ -95,19 +95,19 @@ task apiJar(type: Jar, dependsOn: classes) {
 }
 */
 
-//// configure the maven publication
-//publishing {
-//	publications {
-//		mavenJava(MavenPublication) {
-//			groupId project.group
-//			artifactId base.archivesName
-//			version project.version
-//			from components.java
-//		}
-//	}
-//	repositories {
-//		maven {
-//			url "file://" + System.getenv("local_maven")
-//		}
-//	}
-//}
+// configure the maven publication
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			groupId project.group
+			artifactId project.base.archivesName.get()
+            version project.version
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			url "file://" + System.getenv("local_maven")
+		}
+	}
+}
