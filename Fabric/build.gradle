@@ -106,14 +106,14 @@ publishing {
 		}
         mavenJavaDev(MavenPublication) {
             groupId project.group
-            artifactId project.base.archivesName.get() + "-dev"
-            version project.version
+            artifactId project.base.archivesName.get()
+            version project.version + "-dev"
             artifact remapJar
         }
 	}
 	repositories {
 		maven {
-			url System.getenv("local_maven")
+			url "file://" + System.getenv("local_maven")
 		}
 	}
 }
